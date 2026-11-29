@@ -26,7 +26,7 @@ def clean_sentences(s):
         
     pattern = r'[^A-Za-z0-9]+'
     page = re.sub(pattern, '', s)
-    return s
+    return page
 
 
   
@@ -63,7 +63,9 @@ def cosine_similarity(v1, v2):
     numerator = np.dot(v1, v2)
     denom = np.sqrt(np.sum(np.square(v1))) * np.sqrt(np.sum(np.square(v2)))
 
-    return numerator/denom 
+    if denom == 0:
+        return 0.0
+    return numerator/denom
 
 
 def cos_dicts(names, vects):

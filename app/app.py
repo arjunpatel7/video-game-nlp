@@ -1,7 +1,10 @@
 import gradio as gr
 from sentence_transformers import SentenceTransformer, util
 from datasets import load_dataset
-from app.data_cleaning import prepare_document, cos_dicts, retrieve_top_k_similar
+try:
+    from app.data_cleaning import prepare_document, cos_dicts, retrieve_top_k_similar
+except ModuleNotFoundError:
+    from data_cleaning import prepare_document, cos_dicts, retrieve_top_k_similar
 from sklearn.feature_extraction.text import TfidfVectorizer
 import torch
 
@@ -51,10 +54,10 @@ with demo:
         using NLP! The first tab allows for a TF-IDF based search, and the second leverages Sentence Transformers for a Natural Language
         Search. Enjoy!""")
     with gr.Tab("TF-IDF Similarity Search"):
-        video_game = gr.Dropdown(df.Title.tolist(), default = df.Title.tolist()[0],
+        video_game = gr.Dropdown(df.Title.tolist(), value = df.Title.tolist()[0],
         label = "Selected Game")
 
-        num_similar = gr.Dropdown([1, 2, 3, 4, 5], default = 1, label = "Number of Similar Games")
+        num_similar = gr.Dropdown([1, 2, 3, 4, 5], value = 1, label = "Number of Similar Games")
 
         find_similar = gr.Button("Find 'em!")
 
